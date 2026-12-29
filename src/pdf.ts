@@ -37,7 +37,7 @@ export const parseDimensionToPx = (
   }
 }
 
-export const getPdfPageCount = (buffer: Uint8Array | Buffer): number => {
+export const getPdfPageCount = (buffer: Uint8Array): number => {
   const text = Buffer.from(buffer).toString('latin1')
   const pageObjs = text.match(/\/Type\s*\/Page(?![s\w])/g)
   return pageObjs ? pageObjs.length : 1
