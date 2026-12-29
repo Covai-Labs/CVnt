@@ -156,6 +156,9 @@ const workSection = (
       const range = workDates(job, opts.dates)
       if (range) lines.push(range)
     }
+    const description = job.description?.trim()
+    if (description && description !== job.summary?.trim())
+      lines.push(description)
     if (job.summary?.trim()) lines.push(job.summary.trim())
     lines.push(...bulletList(job.highlights))
     if (job.url) lines.push(opts.labels ? `Reference URL: ${job.url}` : job.url)
@@ -231,7 +234,7 @@ const educationSection = (
       const range = educationDates(edu, opts.dates)
       if (range) lines.push(range)
     }
-    if (edu.score) lines.push(`Score: ${edu.score}`)
+    if (edu.score) lines.push(opts.labels ? `Score: ${edu.score}` : edu.score)
     if (edu.courses?.length)
       lines.push(
         opts.labels
@@ -345,6 +348,7 @@ const skillsSection = (
   for (const skill of items) {
     if (opts.labels) {
       lines.push(`Skill Category: ${skill.name ?? ''}`)
+      if (skill.level?.trim()) lines.push(`Level: ${skill.level.trim()}`)
       if (skill.keywords?.length)
         lines.push(`Keywords: ${skill.keywords.join(', ')}`)
     } else {
@@ -436,6 +440,17 @@ const projectsSection = (
       const range = projectDates(project, opts.dates)
       if (range) lines.push(range)
       if (project.description?.trim()) lines.push(project.description.trim())
+    }
+    const metadata = {
+      Roles: project.roles
+        ?.map(role => role.trim())
+        .filter(Boolean)
+        .join(', '),
+      Entity: project.entity?.trim(),
+      Type: project.type?.trim(),
+    }
+    for (const [label, value] of Object.entries(metadata)) {
+      if (value) lines.push(opts.labels ? `${label}: ${value}` : value)
     }
     lines.push(...bulletList(project.highlights))
     const keywords = csvLine(project.keywords)

@@ -76,9 +76,9 @@ export const formatLocation = (location?: ResumeLocation): string => {
 export const renderProfiles = (profiles?: ResumeProfile[]): string[] => {
   if (!profiles?.length) return []
   return profiles.map(profile => {
-    const label = profile.username || profile.network || ''
+    const label = profile.username?.trim() || profile.network?.trim() || ''
     const url = profile.url || ''
-    return url ? `${label}: ${url}` : label
+    return [label, url].filter(Boolean).join(': ')
   })
 }
 

@@ -64,6 +64,7 @@
     "lint": "publint",
     "prepare": "husky && npm run build",
     "start": "vite build --watch",
+    "pretest": "npm run build",
     "test": "vitest"
   },
   "dependencies": {

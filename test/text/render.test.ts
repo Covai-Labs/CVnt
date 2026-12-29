@@ -134,3 +134,48 @@ describe('themes registry', () => {
 it('rejects inherited property names as themes', () => {
   expect(() => render({}, { theme: 'constructor' })).toThrow(/Unknown theme/)
 })
+
+const richResume: Resume = {
+  basics: { profiles: [{ url: 'https://example.org/u' }] },
+  work: [
+    {
+      name: 'Lab',
+      description: 'Clinical research',
+      summary: 'Reviewed trials',
+    },
+  ],
+  skills: [{ name: 'SQL', level: 'Expert' }],
+  education: [{ institution: 'College', score: '4.0' }],
+  projects: [
+    {
+      name: 'Registry',
+      roles: ['Analyst', 'Lead'],
+      entity: 'Hospital',
+      type: 'Research',
+    },
+  ],
+}
+
+it.each(['ats', 'standard'])('preserves resume details in %s output', theme => {
+  const result = render(richResume, { theme })
+  expect(result.split('\n')).toContain('https://example.org/u')
+  expect(result).toContain('Clinical research')
+  expect(result).toContain('Reviewed trials')
+  expect(result).toContain(theme === 'ats' ? 'Level: Expert' : 'SQL - Expert')
+  for (const [label, value] of Object.entries({
+    Roles: 'Analyst, Lead',
+    Entity: 'Hospital',
+    Type: 'Research',
+    Score: '4.0',
+  })) {
+    expect(result.split('\n')).toContain(
+      theme === 'ats' ? `${label}: ${value}` : value,
+    )
+  }
+})
+
+it('uses explicit label overrides for scores and project metadata', () => {
+  const result = render(richResume, { labels: false })
+  expect(result).not.toMatch(/Score:|Roles:|Entity:|Type:/)
+  expect(result).toContain('4.0')
+})

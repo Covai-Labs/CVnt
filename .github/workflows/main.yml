@@ -33,5 +33,8 @@ jobs:
       - name: Test
         run: npm test -- --coverage
 
+      - name: Verify text-only package and TypeScript declarations
+        run: bash scripts/check-text-install.sh
+
       - name: Coverage
         uses: codecov/codecov-action@v7
