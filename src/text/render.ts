@@ -137,8 +137,8 @@ const workSection = (
   for (const job of items) {
     const lines: Line[] = []
     if (opts.labels) {
-      lines.push(`Job Title: ${job.position ?? ''}`)
-      lines.push(`Company: ${job.name ?? ''}`)
+      if (job.position?.trim()) lines.push(`Job Title: ${job.position.trim()}`)
+      if (job.name?.trim()) lines.push(`Company: ${job.name.trim()}`)
       if (job.location) lines.push(`Location: ${job.location}`)
     } else {
       const title = [job.position, job.name].filter(Boolean).join(' @ ')

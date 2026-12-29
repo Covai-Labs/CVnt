@@ -179,3 +179,17 @@ it('uses explicit label overrides for scores and project metadata', () => {
   expect(result).not.toMatch(/Score:|Roles:|Entity:|Type:/)
   expect(result).toContain('4.0')
 })
+
+it('omits empty work labels while preserving supplied fields', () => {
+  const output = render({
+    work: [
+      { position: 'Analyst' },
+      { name: 'Lab' },
+      { position: '  ', name: ' ', summary: 'Verified records' },
+    ],
+  })
+  expect(output).not.toMatch(/^(Job Title|Company):[ \t]*$/m)
+  expect(output).toContain('Job Title: Analyst')
+  expect(output).toContain('Company: Lab')
+  expect(output).toContain('Verified records')
+})
