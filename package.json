@@ -1,7 +1,7 @@
 {
   "name": "@deadrat/cvnt",
   "version": "0.1.1",
-  "description": "Lightweight JSON Resume CLI and library with single-page PDF export as the default",
+  "description": "JSON Resume CLI and library for HTML, single-page PDF and ATS-friendly plain text",
   "keywords": [
     "resume",
     "json",
@@ -13,7 +13,9 @@
     "curriculum-vitae",
     "cv",
     "pdf",
-    "single-page"
+    "single-page",
+    "ats",
+    "plain-text"
   ],
   "homepage": "https://github.com/deadrat-in/CVnt",
   "bugs": {
@@ -40,6 +42,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./text": {
+      "types": "./dist/text/index.d.ts",
+      "import": "./dist/text.js"
     }
   },
   "types": "./dist/index.d.ts",
@@ -48,7 +54,8 @@
   },
   "files": [
     "bin",
-    "dist"
+    "dist",
+    "LICENSE-resume-text"
   ],
   "scripts": {
     "prebuild": "json2ts node_modules/@jsonresume/schema/schema.json src/resume-schema.d.ts",
@@ -61,7 +68,6 @@
   },
   "dependencies": {
     "@jsonresume/schema": "^1.11.0",
-    "puppeteer": "^26.0.0",
     "sade": "^1.8.1",
     "strip-json-comments": "^5.1.0"
   },
@@ -82,6 +88,9 @@
     "vite": "8.4.1",
     "vite-plugin-dts": "5.1.2",
     "vitest": "5.1.2"
+  },
+  "optionalDependencies": {
+    "puppeteer": "^26.0.0"
   },
   "engines": {
     "node": ">=24"

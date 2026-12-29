@@ -6,8 +6,8 @@ import pkg from './package.json' with { type: 'json' }
 export default defineConfig({
   build: {
     lib: {
-      entry: './src/index.ts',
-      fileName: 'index',
+      entry: { index: './src/index.ts', text: './src/text/index.ts' },
+      fileName: (_, name) => name + '.js',
       formats: ['es'],
     },
     rollupOptions: {

@@ -4,7 +4,7 @@ Lightweight [JSON Resume](https://jsonresume.org/) CLI and library with **single
 
 - **Single-page PDF by default:** Automatically measures content height and exports any theme onto a single continuous page.
 - **Any theme:** Supports both ESM and CommonJS `jsonresume-theme-*` packages.
-- **CLI & Node.js API:** Use from the terminal or import `render`, `pdf`, `init`, and `validate` programmatically.
+- **CLI & Node.js API:** Use from the terminal or import `render`, `renderText`, `pdf`, `init`, and `validate` programmatically.
 - **TypeScript & JSONC:** Ships with full TypeScript types and strips comments from `resume.json`.
 
 ## Installation
@@ -58,6 +58,40 @@ Options:
 - `--stdin`: Read resume from standard input
 - `--about`: Show what `cvnt` stands for
 - `-h, --help`: Displays this message
+
+### `text`
+
+Write plain text to `<basename>.txt` in the current directory. The default
+`ats` theme labels fields. The `standard` theme uses headings and bullets.
+Text themes are independent of the HTML theme in `meta.theme`.
+
+```shell
+cvnt text resume.json
+cvnt text resume.json --theme standard -o readable.txt
+cvnt text --stdin --no-labels --dates iso -o - < resume.json
+cvnt themes
+```
+
+Use `-t, --theme` to select a text theme, `--dates human` (default) or
+`--dates iso` for dates, and `-o, --output -` to write to stdout.
+
+For text-only installations, use `npm install --omit=optional @deadrat/cvnt`.
+A normal installation includes Puppeteer for PDF export.
+
+#### Migrating from resume-text
+
+Replace `resume-text render` with `cvnt text` and `resume-text themes` with
+`cvnt themes`. For the renderer, custom themes, helpers and TypeScript types,
+change imports from `resume-text` to `@deadrat/cvnt/text`. Use the CVnt CLI
+for commands. The root `render` function still produces HTML.
+
+```js
+import { renderText } from '@deadrat/cvnt'
+import { renderWith, standard } from '@deadrat/cvnt/text'
+
+const atsText = renderText(resume, { sections: ['basics', 'work', 'skills'] })
+const readable = renderWith(resume, standard, { dates: 'iso' })
+```
 
 ### `init` (alias `create`)
 

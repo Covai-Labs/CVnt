@@ -1,3 +1,4 @@
+import { render as renderText, themes } from './text/index.js'
 import { readFile, writeFile } from 'node:fs/promises'
 import { basename, extname } from 'node:path'
 import { styleText } from 'node:util'
@@ -215,3 +216,46 @@ cli
       process.exitCode = 1
     }
   })
+
+cli
+  .command('text [filename]', 'Render resume to plain text')
+  .option('-o, --output', 'Output filename or - for stdout')
+  .option('-t, --theme', 'Text theme (ats or standard)')
+  .option('--no-labels', 'Omit field labels')
+  .option('--dates', 'Date format (human or iso)')
+  .option('--stdin', 'Read resume from stdin')
+  .action(
+    async (
+      filename: string | undefined,
+      {
+        output,
+        theme,
+        labels,
+        dates,
+        stdin,
+      }: RenderOptions & { labels?: boolean; dates?: string },
+    ) => {
+      if (dates !== undefined && dates !== 'human' && dates !== 'iso') {
+        throw new Error('Invalid --dates value. Use "human" or "iso".')
+      }
+      const input = getInputFilename(filename, stdin)
+      const destination = output ?? getOutputFilename(input, 'txt')
+      const result = renderText(await getResume(input), {
+        theme,
+        labels,
+        dates,
+      })
+      if (destination === '-') {
+        process.stdout.write(result)
+        return
+      }
+      await writeFile(destination, result)
+      console.log(`Rendered resume to ${styleText('yellow', destination)}.`)
+    },
+  )
+
+cli.command('themes', 'List built-in text themes').action(() => {
+  for (const [name, theme] of Object.entries(themes)) {
+    console.log(`${name} — ${theme.description}`)
+  }
+})
