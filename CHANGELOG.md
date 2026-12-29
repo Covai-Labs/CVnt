@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.2.0](https://github.com/Covai-Labs/CVnt/compare/v0.1.1...v0.2.0) (2026-12-29)
+
+
+### Features
+
+* expose plain text through cvnt text and the text module ([16cefa5](https://github.com/Covai-Labs/CVnt/commit/16cefa58ec30d42230773a23137d488b8b8d9685))
+* import resume-text renderer and tests with upstream history ([21c411d](https://github.com/Covai-Labs/CVnt/commit/21c411d2a108662313df75d78bf43a999f50a8cb))
+* integrate resume-text into CVnt for plain-text exports ([9053e09](https://github.com/Covai-Labs/CVnt/commit/9053e09390e3e7959ec60a48b198a86049f24641))
+
+
+### Bug Fixes
+
+* preserve text fields and verify fresh builds and browser-free TypeScript installs ([3d326c1](https://github.com/Covai-Labs/CVnt/commit/3d326c17b18dd9d7f8ca09854c858da4c2225fbb))
+* simplify education score formatting and restrict text lookups to own keys ([12d54a3](https://github.com/Covai-Labs/CVnt/commit/12d54a3cc97c34854514a9a750a79532a671cb61))
+* skip empty job title and company labels in text exports ([4b6dfe8](https://github.com/Covai-Labs/CVnt/commit/4b6dfe8ff583acf01b2e52097c17c2c7746eae40))
+
 ## [0.1.1](https://github.com/deadrat-in/CVnt/compare/v0.1.0...v0.1.1) (2026-12-07)
 
 
