@@ -231,8 +231,7 @@ const educationSection = (
       const range = educationDates(edu, opts.dates)
       if (range) lines.push(range)
     }
-    if (edu.score)
-      lines.push(opts.labels ? `Score: ${edu.score}` : `Score: ${edu.score}`)
+    if (edu.score) lines.push(`Score: ${edu.score}`)
     if (edu.courses?.length)
       lines.push(
         opts.labels
@@ -495,7 +494,7 @@ export const renderSections = (
     ] satisfies SectionName[])
 
   const parts = order
-    .filter(name => name in sectionRenderers)
+    .filter(name => Object.hasOwn(sectionRenderers, name))
     .map(name => sectionRenderers[name]!())
     .filter((part): part is string => Boolean(part?.trim()))
 
@@ -521,7 +520,7 @@ export const themes: Record<string, Theme> = { ats, standard }
 export const getTheme = (theme: string | Theme): Theme => {
   if (typeof theme !== 'string') return theme
   const found = themes[theme]
-  if (!found) {
+  if (!Object.hasOwn(themes, theme) || !found) {
     throw new Error(
       `Unknown theme "${theme}". Available themes: ${Object.keys(themes).join(', ')}`,
     )

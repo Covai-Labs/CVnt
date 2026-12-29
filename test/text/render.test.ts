@@ -130,3 +130,7 @@ describe('themes registry', () => {
     expect(Object.keys(themes).sort()).toEqual(['ats', 'standard'])
   })
 })
+
+it('rejects inherited property names as themes', () => {
+  expect(() => render({}, { theme: 'constructor' })).toThrow(/Unknown theme/)
+})
