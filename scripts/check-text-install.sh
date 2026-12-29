@@ -11,8 +11,8 @@ echo '{"private":true}' > package.json
 npm install --omit=optional --ignore-scripts --no-audit --no-fund ./*.tgz
 test ! -d node_modules/puppeteer
 cat > consumer.mts <<'TS'
-import { renderText } from '@deadrat/cvnt'
-import { render } from '@deadrat/cvnt/text'
+import { renderText } from '@covai/cvnt'
+import { render } from '@covai/cvnt/text'
 const resume = { basics: { name: 'Example' } }
 const output: string = renderText(resume)
 if (!output.includes('Example') || output !== render(resume)) throw Error('Unexpected text')

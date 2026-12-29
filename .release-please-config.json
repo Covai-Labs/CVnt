@@ -4,7 +4,7 @@
   "packages": {
     ".": {
       "release-type": "node",
-      "package-name": "@deadrat/cvnt",
+      "package-name": "@covai/cvnt",
       "include-component-in-tag": false,
       "bump-minor-pre-major": true,
       "initial-version": "0.1.0"
