@@ -1,6 +1,6 @@
 {
   "name": "@covai/cvnt",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "JSON Resume CLI and library for HTML, single-page PDF and ATS-friendly plain text",
   "keywords": [
     "resume",
