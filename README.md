@@ -93,6 +93,10 @@ You can configure defaults directly in your `resume.json`:
 
 CLI flags always take precedence over `meta` fields. See [examples](examples) for more usage patterns.
 
+## Acknowledgements
+
+CVnt is a fork of [resumed](https://github.com/rbardini/resumed). Thank you to [Rafael Bardini](https://github.com/rbardini) and the resumed contributors for building the original JSON Resume CLI and library.
+
 ---
 
 <!-- cvnt:start -->
