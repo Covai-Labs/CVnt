@@ -135,7 +135,7 @@ CVnt is a fork of [resumed](https://github.com/rbardini/resumed). Thank you to [
 
 <!-- cvnt:start -->
 
-**cvnt** stands for _Check Verbosity, Not Typos_
+**cvnt** stands for _CV Not Telling_
 <!-- cvnt:end -->
 
 Any resemblance to other words is a coincidence of the alphabet.
