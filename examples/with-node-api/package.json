@@ -6,7 +6,7 @@
     "start": "node index.js"
   },
   "dependencies": {
-    "@deadrat/cvnt": "latest",
+    "@covai/cvnt": "latest",
     "jsonresume-theme-even": "^0.26.0"
   }
 }

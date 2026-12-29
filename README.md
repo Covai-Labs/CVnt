@@ -9,8 +9,10 @@ Lightweight [JSON Resume](https://jsonresume.org/) CLI and library with **single
 
 ## Installation
 
+Upgrading from `@deadrat/cvnt`? Replace it with `@covai/cvnt` in your dependencies and imports. The `cvnt` command stays the same.
+
 ```shell
-npm install @deadrat/cvnt jsonresume-theme-even # or any jsonresume-theme-*
+npm install @covai/cvnt jsonresume-theme-even # or any jsonresume-theme-*
 ```
 
 ## Quick Start
@@ -75,19 +77,19 @@ cvnt themes
 Use `-t, --theme` to select a text theme, `--dates human` (default) or
 `--dates iso` for dates, and `-o, --output -` to write to stdout.
 
-For text-only installations, use `npm install --omit=optional @deadrat/cvnt`.
+For text-only installations, use `npm install --omit=optional @covai/cvnt`.
 A normal installation includes Puppeteer for PDF export.
 
 #### Migrating from resume-text
 
 Replace `resume-text render` with `cvnt text` and `resume-text themes` with
 `cvnt themes`. For the renderer, custom themes, helpers and TypeScript types,
-change imports from `resume-text` to `@deadrat/cvnt/text`. Use the CVnt CLI
+change imports from `resume-text` to `@covai/cvnt/text`. Use the CVnt CLI
 for commands. The root `render` function still produces HTML.
 
 ```js
-import { renderText } from '@deadrat/cvnt'
-import { renderWith, standard } from '@deadrat/cvnt/text'
+import { renderText } from '@covai/cvnt'
+import { renderWith, standard } from '@covai/cvnt/text'
 
 const atsText = renderText(resume, { sections: ['basics', 'work', 'skills'] })
 const readable = renderWith(resume, standard, { dates: 'iso' })

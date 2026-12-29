@@ -1,5 +1,5 @@
 {
-  "name": "@deadrat/cvnt",
+  "name": "@covai/cvnt",
   "version": "0.1.1",
   "description": "JSON Resume CLI and library for HTML, single-page PDF and ATS-friendly plain text",
   "keywords": [
@@ -17,13 +17,13 @@
     "ats",
     "plain-text"
   ],
-  "homepage": "https://github.com/deadrat-in/CVnt",
+  "homepage": "https://github.com/Covai-Labs/CVnt",
   "bugs": {
-    "url": "https://github.com/deadrat-in/CVnt/issues"
+    "url": "https://github.com/Covai-Labs/CVnt/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deadrat-in/CVnt.git"
+    "url": "git+https://github.com/Covai-Labs/CVnt.git"
   },
   "license": "MIT",
   "author": {
@@ -95,5 +95,8 @@
   },
   "engines": {
     "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
